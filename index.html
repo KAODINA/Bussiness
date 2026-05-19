@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TYESO Cambodia — Premium Insulated Water Bottles</title>
+  <meta name="description"
+    content="Stay hydrated and stylish with TYESO Cambodia. Premium insulated water bottles delivered across Phnom Penh." />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">TYESO <span>Cambodia</span></a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#brand">Brand</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html"
+          style="color:#1e3a5f;font-weight:700;border:1px solid #e5e7eb;padding:6px 14px;border-radius:8px;">
+          TYESO Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge"> Free delivery in Phnom Penh</span>
+        <h1>Stay Hydrated.<br /><span class="accent">Stay Stylish.</span></h1>
+        <p class="lead">Premium insulated water bottles — delivered to your door in Phnom Penh.</p>
+        <div class="hero-buttons">
+          <a href="#shop" class="btn btn-primary">Shop Now</a>
+          <a href="#about" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero.jpg" alt="TYESO bottle collection" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTS ========== -->
+  <section id="shop" class="section section-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Collection</h2>
+        <p>Curated bottles for every lifestyle.</p>
+      </div>
+      <!-- Products are loaded dynamically from localStorage (managed via Admin page) -->
+      <div class="product-grid" id="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why TYESO</h2>
+        <p>Engineered for performance. Designed for life.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="feature-icon">❄️</div>
+          <h3>Cold 24 hours</h3>
+          <p>Ice-cold drinks all day long.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔥</div>
+          <h3>Hot 12 hours</h3>
+          <p>Stay warm anywhere you go.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✨</div>
+          <h3>Aesthetic Design</h3>
+          <p>Crafted to match your style.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🚚</div>
+          <h3>Fast Delivery</h3>
+          <p>Same-day delivery in Phnom Penh.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="section section-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2>Loved by Customers</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Best water bottle I've owned. Keeps my coffee hot all morning!"</p>
+          <p class="name">— Sokha L.</p>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Beautiful design and delivery was super fast. Highly recommend."</p>
+          <p class="name">— Dara M.</p>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p>"Love the pastel colors. Quality feels premium for the price."</p>
+          <p class="name">— Chenda K.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>TYESO Cambodia</h3>
+        <p>Premium insulated water bottles for the modern lifestyle.</p>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="social">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+      <div>
+        <h4>Location</h4>
+        <p>📍 Phnom Penh, Cambodia</p>
+      </div>
+    </div>
+    <div class="container copyright">
+      © 2026 TYESO Cambodia. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ========== MODAL ========== -->
+  <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-grid">
+
+        <!-- LEFT: Main image + thumbnail strip -->
+        <div class="modal-image-col">
+          <div class="modal-main-img-wrap">
+            <img id="modal-img" src="" alt="" />
+          </div>
+          <div class="modal-thumbs" id="modal-thumbs"></div>
+        </div>
+
+        <!-- RIGHT: Product info -->
+        <div class="modal-info">
+          <div id="modal-badge" class="modal-badge hidden">BEST SELLER</div>
+          <h2 id="modal-name"></h2>
+          <p class="modal-price-tag" id="modal-price"></p>
+          <p class="modal-desc" id="modal-desc-text">
+            Premium insulated stainless steel bottle. Keeps cold for 24h and hot for 12h.
+            Available in multiple sizes and colors.
+          </p>
+
+          <ul class="modal-features">
+            <li>Sport handle lid</li>
+            <li>Cold up to 24 hours</li>
+            <li>Hot up to 12 hours</li>
+            <li>Premium 304 stainless steel</li>
+          </ul>
+
+          <p class="modal-label">SIZE</p>
+          <div class="size-options">
+            <button class="size-btn" onclick="selectSize(this)">350ml</button>
+            <button class="size-btn active" onclick="selectSize(this)">500ml</button>
+            <button class="size-btn" onclick="selectSize(this)">750ml</button>
+          </div>
+
+          <div class="modal-color-row">
+            <p class="modal-label">COLOR</p>
+            <span class="modal-color-name" id="modal-color-name">— Navy</span>
+          </div>
+          <div class="color-options">
+            <button class="color-btn active" style="background:#1a1a1a" title="Black"   onclick="selectColor(this,'Black')"></button>
+            <button class="color-btn"        style="background:#e8e8e8" title="White"   onclick="selectColor(this,'White')"></button>
+            <button class="color-btn"        style="background:#1e3a5f" title="Navy"    onclick="selectColor(this,'Navy')"></button>
+          </div>
+
+          <button class="btn-telegram" onclick="chatTelegram()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Chat on Telegram
+          </button>
+          <button class="modal-close-link" onclick="closeModal()">Close</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>

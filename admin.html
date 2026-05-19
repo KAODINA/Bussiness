@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TYESO Admin — Product Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">TYESO Admin</div>
+      <h2>Sign In</h2>
+      <p class="login-sub">Enter your credentials to access the dashboard</p>
+      <div id="login-error" class="login-error hidden">Invalid username or password.</div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-user" placeholder="" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doLogin()">Login</button>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="dashboard" class="hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">TYESO<span> Admin</span></div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="showSection('products')">
+          <span class="nav-icon">📦</span> Products
+        </a>
+        <a href="index.html" class="nav-item" target="_blank">
+          <span class="nav-icon">🌐</span> View Store
+        </a>
+        <a href="#" class="nav-item" onclick="doLogout()">
+          <span class="nav-icon">🚪</span> Logout
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Product Management</h1>
+          <p class="page-sub">Add, edit, and delete your products</p>
+        </div>
+        <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-bestseller">0</div>
+          <div class="stat-label">Best Sellers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-avg">$0</div>
+          <div class="stat-label">Avg. Price</div>
+        </div>
+      </div>
+
+      <!-- Product Table -->
+      <div class="card">
+        <div class="card-header">
+          <span>All Products</span>
+          <input type="text" class="search-input" id="search" placeholder="🔍 Search products…"
+            oninput="renderTable()" />
+        </div>
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Best Seller</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="product-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state hidden">
+          <div style="font-size:48px">📦</div>
+          <p>No products yet. Click <strong>+ Add Product</strong> to get started.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div id="product-modal" class="modal-overlay" onclick="closeProductModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Product</h3>
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Product Name <span class="req">*</span></label>
+            <input type="text" id="f-name" placeholder="e.g. TYESO Pastel" />
+          </div>
+          <div class="form-group">
+            <label>Price (USD) <span class="req">*</span></label>
+            <input type="number" id="f-price" placeholder="e.g. 12" min="0" step="0.01" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="text" id="f-image" placeholder="images/product-pastel.jpg" />
+          <div class="img-preview-wrap">
+            <img id="f-img-preview" src="" alt="" class="img-preview hidden" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="f-desc" rows="3" placeholder="Short product description…"></textarea>
+        </div>
+        <div class="form-group form-check">
+          <input type="checkbox" id="f-bestseller" />
+          <label for="f-bestseller">Mark as Best Seller</label>
+        </div>
+        <div id="form-error" class="login-error hidden">Please fill in all required fields.</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeProductModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProduct()">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="delete-modal" class="modal-overlay" onclick="closeDeleteModal(event)">
+    <div class="modal modal-sm" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Delete Product</h3>
+        <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to delete <strong id="delete-name"></strong>? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>
